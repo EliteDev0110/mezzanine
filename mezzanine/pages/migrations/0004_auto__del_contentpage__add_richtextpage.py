@@ -8,11 +8,9 @@ class Migration(SchemaMigration):
 
     def forwards(self, orm):
         db.rename_table("pages_contentpage", "pages_richtextpage")
-        orm.Page.objects.filter(content_model="contentpage").update(content_model="richtextpage")
 
     def backwards(self, orm):
         db.rename_table("pages_richtextpage", "pages_contentpage")
-        orm.Page.objects.filter(content_model="richtextpage").update(content_model="contentpage")
 
 
     models = {
